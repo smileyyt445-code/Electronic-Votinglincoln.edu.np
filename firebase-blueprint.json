@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Balmiki Lincoln College election administrator.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["chief", "officer"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    },
+    "ElectionState": {
+      "title": "ElectionState",
+      "description": "Current institutional election configuration and summary counters.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "open", "closed"]
+        },
+        "startsAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "endsAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "totalVoters": {
+          "type": "integer"
+        },
+        "totalCandidates": {
+          "type": "integer"
+        },
+        "totalBlocks": {
+          "type": "integer"
+        },
+        "sourceUpdatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "status",
+        "startsAt",
+        "endsAt",
+        "totalVoters",
+        "totalCandidates",
+        "totalBlocks",
+        "sourceUpdatedAt",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VoterRecord": {
+      "title": "VoterRecord",
+      "description": "Registered Balmiki Lincoln College student voter profile (PII-isolated, no raw passwords or face vectors).",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "faculty": {
+          "type": "string",
+          "enum": ["BIT", "BBA", "BHM"]
+        },
+        "semester": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["verified", "pending", "deactivated"]
+        },
+        "faceEnrolled": {
+          "type": "boolean"
+        },
+        "faceDescriptorHash": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "votedRaceKeys": {
+          "type": "array",
+          "description": "Bounded list of race keys already voted in (max 20)."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "fullName",
+        "email",
+        "faculty",
+        "semester",
+        "status",
+        "faceEnrolled",
+        "faceDescriptorHash",
+        "votedRaceKeys",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Candidate": {
+      "title": "Candidate",
+      "description": "Election candidate metadata and tally count (no raw image blobs).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "faculty": {
+          "type": "string",
+          "enum": ["BIT", "BBA", "BHM"]
+        },
+        "positionType": {
+          "type": "string",
+          "enum": [
+            "Class representative",
+            "Faculty representative, boy",
+            "Faculty representative, girl"
+          ]
+        },
+        "semester": {
+          "type": "integer"
+        },
+        "party": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "slogan": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "votes": {
+          "type": "integer"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "faculty",
+        "positionType",
+        "semester",
+        "party",
+        "slogan",
+        "votes",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Block": {
+      "title": "Block",
+      "description": "Immutable append-only SHA-256 Proof-of-Work ledger block recording an anonymized ballot commitment.",
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "timestampIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 64
+        },
+        "raceKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "faculty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "positionType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "candidateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "voterCommitment": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "previousHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "nonce": {
+          "type": "integer"
+        },
+        "hash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "index",
+        "timestampIso",
+        "raceKey",
+        "faculty",
+        "positionType",
+        "candidateId",
+        "voterCommitment",
+        "previousHash",
+        "nonce",
+        "hash",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable append-only election audit log entry.",
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "timestampIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 64
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 320
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["time", "timestampIso", "action", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Authorized election commissioners and officers."
+    },
+    "/elections/{electionId}": {
+      "schema": { "$ref": "ElectionState" },
+      "description": "Institutional election state and live summary counts."
+    },
+    "/voters/{voterId}": {
+      "schema": { "$ref": "VoterRecord" },
+      "description": "PII-isolated registered student voters (admin-only access, zero password hashes)."
+    },
+    "/candidates/{candidateId}": {
+      "schema": { "$ref": "Candidate" },
+      "description": "Candidate metadata and vote tallies (zero raw base64 photos)."
+    },
+    "/blockchain/{blockId}": {
+      "schema": { "$ref": "Block" },
+      "description": "Immutable append-only SHA-256 election blockchain ledger."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "ActivityLog" },
+      "description": "Immutable append-only administrative activity log."
+    }
+  }
+}
