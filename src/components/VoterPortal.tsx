@@ -315,7 +315,7 @@ export function VoterPortal({
             className="flex items-center gap-3 text-left"
           >
             <img
-              src="/src/assets/images/blc_logo.png"
+              src={`${import.meta.env.BASE_URL}assets/images/blc_logo.png`}
               alt="Balmiki Lincoln College logo"
               className="w-10 h-10 object-contain"
             />

@@ -209,7 +209,7 @@ function AppShell() {
       <div className="min-h-screen grid lg:grid-cols-2 bg-[#FAF7F2]">
         <div className="hidden lg:block relative overflow-hidden bg-[#3A1F14]">
           <img
-            src="/src/assets/images/blc_courtyard.png"
+            src={`${import.meta.env.BASE_URL}assets/images/blc_courtyard.png`}
             alt="Balmiki Lincoln College courtyard"
             className="w-full h-full object-cover"
           />
@@ -219,7 +219,7 @@ function AppShell() {
         <div className="flex items-center justify-center p-8 sm:p-12">
           <div className="w-full max-w-md space-y-6">
             <img
-              src="/src/assets/images/blc_logo.png"
+              src={`${import.meta.env.BASE_URL}assets/images/blc_logo.png`}
               alt="Balmiki Lincoln College logo"
               className="w-20 h-20 object-contain"
             />
@@ -316,7 +316,7 @@ function AppShell() {
       <div className="min-h-screen grid lg:grid-cols-2 bg-[#FAF7F2]">
         <div className="hidden lg:block relative overflow-hidden bg-[#3A1F14]">
           <img
-            src="/src/assets/images/blc_facade.png"
+            src={`${import.meta.env.BASE_URL}assets/images/blc_facade.png`}
             alt="Balmiki Lincoln College building"
             className="w-full h-full object-cover"
           />
@@ -326,7 +326,7 @@ function AppShell() {
         <div className="flex items-center justify-center p-8 sm:p-12">
           <div className="w-full max-w-md space-y-6">
             <img
-              src="/src/assets/images/blc_logo.png"
+              src="${import.meta.env.BASE_URL}assets/images/blc_logo.png"
               alt="Balmiki Lincoln College logo"
               className="w-20 h-20 object-contain"
             />
@@ -439,7 +439,7 @@ function AppShell() {
               className="flex items-center gap-3"
             >
               <img
-                src="/src/assets/images/blc_logo.png"
+                src="${import.meta.env.BASE_URL}assets/images/blc_logo.png"
                 alt="Balmiki Lincoln College logo"
                 className="w-10 h-10 object-contain"
               />
@@ -476,7 +476,7 @@ function AppShell() {
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <img
-              src="/src/assets/images/blc_logo.png"
+              src="${import.meta.env.BASE_URL}assets/images/blc_logo.png"
               alt="Balmiki Lincoln College logo"
               className="w-11 h-11 object-contain"
             />
@@ -489,7 +489,7 @@ function AppShell() {
       {/* Hero Banner with real Balmiki Lincoln College building photo */}
       <section className="relative w-full min-h-[340px] sm:min-h-[380px] flex items-center overflow-hidden bg-[#3A1F14]">
         <img
-          src="/src/assets/images/blc_facade.png"
+          src="${import.meta.env.BASE_URL}assets/images/blc_facade.png"
           alt="Balmiki Lincoln College campus building"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />

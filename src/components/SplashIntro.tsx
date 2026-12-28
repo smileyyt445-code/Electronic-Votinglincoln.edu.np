@@ -40,7 +40,7 @@ export function SplashIntro({ onFinish }: SplashIntroProps) {
           <div className="absolute top-0 inset-x-0 h-[108px] overflow-hidden flex justify-center pointer-events-none z-10">
             <div className="blc-anim-ballot w-20 h-24 rounded-lg bg-[#FAF7F2] border-2 border-[#C49335] shadow-xl flex flex-col items-center justify-center gap-1 p-1.5">
               <img
-                src="/src/assets/images/blc_logo.png"
+                src={`${import.meta.env.BASE_URL}assets/images/blc_logo.png`}
                 alt="Balmiki Lincoln College crest"
                 className="w-12 h-12 object-contain"
               />
