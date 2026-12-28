@@ -67,7 +67,7 @@ export function SplashIntro({ onFinish }: SplashIntroProps) {
             {/* Sealed crest medallion + pop-in checkmark */}
             <div className="relative w-12 h-12 rounded-full bg-[#FAF7F2] border-2 border-[#C49335] flex items-center justify-center shadow-inner">
               <img
-                src="/src/assets/images/blc_logo.png"
+                src={`${import.meta.env.BASE_URL}assets/images/blc_logo.png`}
                 alt=""
                 aria-hidden="true"
                 className="w-8 h-8 object-contain"
